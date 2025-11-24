@@ -1,8 +1,8 @@
 export function Header() {
   return (
     <header className="header">
-      <h1>Consumer Health Diagnostics Startup Tracker</h1>
-      <p className="subtitle">Monitoring key metrics for leading diagnostics companies</p>
+      <h1>AI IDE & Coding Agent Tracker</h1>
+      <p className="subtitle">Real-time metrics for leading AI-powered development tools</p>
     </header>
   );
 }

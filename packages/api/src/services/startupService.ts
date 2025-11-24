@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
-import { Startup } from '@blood-test-tracker/shared';
+import { Startup } from '@ai-ide-tracker/shared';
 
 const DATA_PATH = join(__dirname, '../../../../data/startups.json');
 

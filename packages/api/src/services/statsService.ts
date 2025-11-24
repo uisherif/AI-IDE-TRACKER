@@ -1,4 +1,4 @@
-import { DashboardStats } from '@blood-test-tracker/shared';
+import { DashboardStats } from '@ai-ide-tracker/shared';
 import { getStartups } from './startupService';
 
 export async function getDashboardStats(): Promise<DashboardStats> {

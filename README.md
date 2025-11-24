@@ -1,54 +1,56 @@
-# Consumer Health Testing Market Tracker
+# AI IDE & Coding Agent Tracker
 
-A real-time dashboard for tracking key metrics of leading consumer health testing and diagnostics startups with **automated daily updates**.
+A real-time dashboard tracking key metrics of leading AI-powered IDEs and coding agents with **automated daily updates**.
 
-![Minimalist Red Cross Design](https://img.shields.io/badge/Design-Minimalist-red) ![Auto Updates](https://img.shields.io/badge/Updates-Automated-success) ![TypeScript](https://img.shields.io/badge/TypeScript-100%25-blue)
+![Modern Tech Design](https://img.shields.io/badge/Design-Modern-blue) ![Auto Updates](https://img.shields.io/badge/Updates-Automated-success) ![TypeScript](https://img.shields.io/badge/TypeScript-100%25-blue)
+
+**🌐 Live Site:** https://uisherif.github.io/AI-IDE-TRACKER/
 
 ## 🎯 Features
 
-- **📊 Live Dashboard** - Track funding, users, valuations, and growth trends
+- **📊 Live Dashboard** - Track funding, users, valuations, and market trends
 - **🤖 Automated Updates** - Daily data refresh at 2 AM with news source parsing
 - **📈 Interactive Charts** - Visualize growth trends across multiple metrics
-- **🏥 Clean Design** - Minimalist Red Cross aesthetic with bold typography
+- **💻 Developer-Focused Design** - Clean blue/purple tech aesthetic
 - **⚡ Real-time** - Data updates reflected immediately
 - **🔍 Smart Parsing** - Extracts metrics from news articles automatically
 - **🔒 Secure API** - API key authentication and CORS protection
 
-## 🚀 Tracked Companies
+## 🚀 Tracked Products
 
-- **Function Health** - $306M raised, 200K+ members, $2.5B valuation
-- **Everlywell** - $325M raised, 60M+ users, #1 at-home testing
-- **GRAIL** - $2B raised, $8B valuation, multi-cancer detection
-- **InsideTracker** - $19M raised, AI-powered health analytics
-- **Thorne HealthTech** - Integrated testing & supplements
-- **Superpower** - Daily at-home monitoring platform
+- **Claude Code** (Anthropic) - $7.3B raised, 500K+ users, $18B valuation
+- **Cursor** (Anysphere) - $108M raised, 2M+ users, $2.5B valuation
+- **GitHub Copilot** (Microsoft) - 5M+ users, $300M revenue
+- **Replit Agent** (Replit) - $238M raised, 30M+ users, $1.16B valuation
+- **Windsurf** (Codeium) - $90M raised, 1M+ users, $500M valuation
+- **v0** (Vercel) - $313M raised, 500K+ users, $2.5B valuation
 
 ## 📊 Tracked Metrics
 
-- Total funding raised
+- Total funding raised (parent company)
 - Latest funding round details
-- User/member count
+- Estimated active users
 - Company valuation
 - Employee headcount
 - Revenue (when available)
 - Historical growth trends
+- Pricing models
 
 ## 🏗️ Project Structure
 
 ```
-blood-test-startup-tracker/
+ai-ide-tracker/
 ├── packages/
 │   ├── api/          # Express API with automated updates
 │   ├── web/          # React/Vite dashboard
 │   └── shared/       # Shared TypeScript types
 ├── data/
-│   ├── startups.json           # Main startup data
+│   ├── startups.json           # Main product data
 │   ├── historical-data.json    # Time-series data
 │   └── pending-updates.json    # Updates awaiting review
 ├── docs/             # Documentation
 ├── .claude/          # Claude Code skills
-├── DEPLOYMENT.md     # Full deployment guide
-└── QUICK-DEPLOY.md   # 5-minute deployment
+└── scripts/          # Build and deployment scripts
 ```
 
 ## 🛠️ Tech Stack
@@ -66,10 +68,14 @@ blood-test-startup-tracker/
 - JSON file storage (easily upgradeable to DB)
 
 **Design:**
-- Minimalist German Red Cross aesthetic
+- Developer-focused aesthetic
 - Clean white backgrounds
-- Bold red accents (#E30613)
-- Functional Swiss/German minimalism
+- Blue/purple tech accents
+- Functional minimalism
+
+**Deployment:**
+- GitHub Pages (frontend)
+- Railway (backend API - optional)
 
 ## 🚀 Quick Start
 
@@ -84,10 +90,8 @@ blood-test-startup-tracker/
 # Install dependencies
 npm install
 
-# Configure API security (optional for local development)
-cd packages/api
-cp ../../.env.example .env
-# Edit .env and set ADMIN_API_KEY (generate with: openssl rand -hex 32)
+# Build shared package first (required!)
+cd packages/shared && npm run build && cd ../..
 
 # Start both API and web server
 npm run dev
@@ -96,53 +100,53 @@ npm run dev
 # Web: http://localhost:3000
 ```
 
-### Run Automation
-
-**Note:** Admin endpoints require API key authentication. See [Security Guide](docs/SECURITY.md) for setup.
+### Build for Production
 
 ```bash
-# Set your API key (if configured)
-export API_KEY="your_api_key_here"
+# Build shared package
+cd packages/shared && npm run build
 
-# Trigger manual data refresh
-curl -X POST \
-  -H "x-api-key: $API_KEY" \
-  http://localhost:3001/api/updates/refresh
+# Generate static data for GitHub Pages
+node scripts/generate-static-data.js
 
-# View pending updates
-curl -H "x-api-key: $API_KEY" \
-  http://localhost:3001/api/updates/pending
-
-# Approve an update
-curl -X POST http://localhost:3001/api/updates/{id}/approve \
-  -H "x-api-key: $API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"reviewedBy":"your-name"}'
+# Build web app
+cd packages/web && npm run build
 ```
 
 ## 🔒 Security
 
-Admin endpoints are protected with API key authentication. See [Security Guide](docs/SECURITY.md) for:
+Admin endpoints are protected with API key authentication. See [docs/SECURITY.md](docs/SECURITY.md) for:
 - Generating secure API keys
 - Setting up authentication
 - CORS configuration
 - Production deployment checklist
 
-## 🌐 Deploy to Production
+## 🌐 Deployment
 
-**Option 1: Quick Deploy (5 minutes)**
+### Frontend (GitHub Pages)
 
-See [QUICK-DEPLOY.md](./QUICK-DEPLOY.md) for fastest deployment.
+The frontend is automatically deployed to GitHub Pages via GitHub Actions:
 
-**Option 2: Full Guide**
+1. Push to main branch
+2. GitHub Actions builds and deploys automatically
+3. Site live at: https://uisherif.github.io/AI-IDE-TRACKER/
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for comprehensive deployment guide with monitoring.
+The app works as a static site with fallback to JSON data files when the API is unavailable.
 
-**Recommended Stack:**
-- **Backend**: Railway.app ($0-5/month)
-- **Frontend**: Vercel (free)
-- **Monitoring**: UptimeRobot (free)
-- **Backup Cron**: cron-job.org (free)
+### Backend API (Optional)
+
+For live updates and admin features, deploy the backend to Railway, Render, or similar:
+
+```bash
+cd packages/api
+# Set environment variables:
+# - NODE_ENV=production
+# - ADMIN_API_KEY=your_secret_key
+# - CORS_ORIGIN=https://uisherif.github.io
+# Deploy via platform CLI or GitHub integration
+```
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for comprehensive deployment guide.
 
 ## 🤖 Automated Updates
 
@@ -151,7 +155,7 @@ The tracker includes an intelligent data refresh system:
 ### How It Works
 
 1. **Daily Execution** - Cron job runs at 2 AM (configurable)
-2. **News Search** - Queries news APIs for each startup
+2. **News Search** - Queries news APIs for each product
 3. **Data Extraction** - Parses articles for funding, users, valuation
 4. **Validation** - Filters for reasonable changes and confidence
 5. **Manual Review** - All updates require approval
@@ -162,7 +166,6 @@ The tracker includes an intelligent data refresh system:
 ```bash
 POST /api/updates/refresh       # Trigger manual refresh
 GET  /api/updates/pending       # View pending updates
-GET  /api/updates/summary       # Get stats
 POST /api/updates/:id/approve   # Approve update
 POST /api/updates/:id/reject    # Reject update
 ```
@@ -170,38 +173,41 @@ POST /api/updates/:id/reject    # Reject update
 ### Data Sources
 
 - NewsAPI (100 requests/day free)
-- Web scraping (as fallback)
+- TechCrunch, VentureBeat, etc.
+- Company blogs and announcements
 - Manual research and verification
 
-See [docs/AUTOMATED-UPDATES.md](docs/AUTOMATED-UPDATES.md) for full documentation.
+See [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) for full documentation.
 
 ## 📁 Data Format
 
-### Startup Entry
+### Product Entry
 
 ```json
 {
-  "id": "function-health",
-  "name": "Function Health",
-  "website": "https://functionhealth.com",
+  "id": "claude-code",
+  "name": "Claude Code",
+  "website": "https://claude.com/claude-code",
   "description": "...",
-  "founded": 2021,
+  "founded": 2024,
+  "company": "Anthropic",
   "headquarters": "San Francisco, CA",
   "metrics": {
-    "totalFunding": 306000000,
+    "totalFunding": 7300000000,
     "lastFundingRound": {
-      "amount": 200000000,
-      "type": "Series B",
-      "date": "2025-02"
+      "amount": 4000000000,
+      "type": "Series D",
+      "date": "2024-05"
     },
-    "estimatedUsers": 200000,
-    "employeeCount": 150,
-    "valuation": 2500000000,
-    "revenue": 100000000
+    "estimatedUsers": 500000,
+    "employeeCount": 500,
+    "valuation": 18000000000,
+    "revenue": 1000000000,
+    "pricing": "Claude Pro: $20/month, Team: $30/user/month"
   },
-  "founders": ["Dr. Mark Hyman", "Pieter Cohen"],
+  "founders": ["Dario Amodei", "Daniela Amodei"],
   "keyFeatures": [...],
-  "lastUpdated": "2025-11-15"
+  "lastUpdated": "2025-11-24"
 }
 ```
 
@@ -210,41 +216,42 @@ See [docs/AUTOMATED-UPDATES.md](docs/AUTOMATED-UPDATES.md) for full documentatio
 ### Colors
 
 ```css
---red-primary: #E30613    /* Authentic Red Cross red */
---white: #FFFFFF          /* Clean backgrounds */
---off-white: #F8F8F8      /* Subtle backgrounds */
---mid-gray: #999999       /* Secondary text */
---dark-gray: #333333      /* Primary text */
+--primary-blue: #0066FF      /* Primary brand */
+--purple-accent: #8B5CF6     /* AI/tech accent */
+--white: #FFFFFF             /* Clean backgrounds */
+--off-white: #F8F8F8         /* Subtle backgrounds */
+--mid-gray: #999999          /* Secondary text */
+--dark-gray: #333333         /* Primary text */
 ```
 
 ### Typography
 
-- **DM Sans** (300/400/700) - Clean sans for headings/body
-- **Space Mono** (400/700) - Technical monospace for data
+- **DM Sans** (300/400/700) - Headings and body text
+- **Space Mono** (400/700) - Technical/data display
 
 ### Principles
 
-- Minimalism first
+- Developer-focused design
 - Generous white space
-- Red reserved for data/accents
-- Functional, not decorative
-- Swiss/German design influence
+- Blue/purple for tech/AI theme
+- Functional minimalism
+- Clean, not cluttered
 
 ## 📈 Future Enhancements
 
 - [ ] PostgreSQL database migration
-- [ ] Real-time websocket updates
-- [ ] Email notifications for new updates
+- [ ] Real-time WebSocket updates
+- [ ] Email notifications for new data
 - [ ] Advanced filtering and search
-- [ ] Export data to CSV/Excel
+- [ ] Dark mode
+- [ ] Feature comparison matrix
+- [ ] Performance benchmarks
 - [ ] Mobile app
-- [ ] API rate limiting
-- [ ] Multi-language support
-- [ ] Dark mode (optional)
+- [ ] Market share tracking
 
 ## 🤝 Contributing
 
-This is a personal tracking project, but suggestions are welcome!
+Suggestions and contributions are welcome!
 
 1. Fork the repo
 2. Create feature branch
@@ -258,11 +265,11 @@ MIT License - feel free to use for your own tracking needs!
 ## 🙏 Acknowledgments
 
 - Data sourced from public announcements and news
-- Design inspired by Swiss minimalism
+- Design inspired by modern developer tools
 - Built with Claude Code
 
 ---
 
-**Live Demo**: Coming soon after deployment!
+**Live Site**: https://uisherif.github.io/AI-IDE-TRACKER/
 
-**Questions?** See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed guides.
+**Questions?** See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for detailed guides.

@@ -1,7 +1,7 @@
 {
-  "name": "@blood-test-tracker/web",
+  "name": "@ai-ide-tracker/web",
   "version": "1.0.0",
-  "description": "Frontend dashboard for blood test startup tracker",
+  "description": "Frontend dashboard for AI IDE tracker",
   "private": true,
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@blood-test-tracker/shared": "*",
+    "@ai-ide-tracker/shared": "*",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "recharts": "^2.10.3"

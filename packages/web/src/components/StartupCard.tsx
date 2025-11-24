@@ -1,4 +1,4 @@
-import { Startup } from '@blood-test-tracker/shared';
+import { Startup } from '@ai-ide-tracker/shared';
 
 interface StartupCardProps {
   startup: Startup;

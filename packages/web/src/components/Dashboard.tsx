@@ -1,4 +1,4 @@
-import { DashboardStats } from '@blood-test-tracker/shared';
+import { DashboardStats } from '@ai-ide-tracker/shared';
 
 interface DashboardProps {
   stats: DashboardStats;

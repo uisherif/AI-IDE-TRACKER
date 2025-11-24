@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Startup, DashboardStats } from '@blood-test-tracker/shared';
+import { Startup, DashboardStats } from '@ai-ide-tracker/shared';
 import { Dashboard } from './components/Dashboard';
 import { StartupCard } from './components/StartupCard';
 import { Header } from './components/Header';
