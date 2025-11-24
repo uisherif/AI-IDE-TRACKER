@@ -21,17 +21,35 @@ function App() {
 
   async function fetchData() {
     try {
-      const [startupsRes, statsRes] = await Promise.all([
-        fetch('/api/startups'),
-        fetch('/api/stats')
-      ]);
+      let startupsData, statsData;
 
-      if (!startupsRes.ok || !statsRes.ok) {
-        throw new Error('Failed to fetch data');
+      try {
+        // Try API endpoints first
+        const [startupsRes, statsRes] = await Promise.all([
+          fetch('/api/startups'),
+          fetch('/api/stats')
+        ]);
+
+        if (startupsRes.ok && statsRes.ok) {
+          startupsData = await startupsRes.json();
+          statsData = await statsRes.json();
+        } else {
+          throw new Error('API not available');
+        }
+      } catch (apiError) {
+        // Fallback to static JSON files (for GitHub Pages)
+        const [startupsRes, statsRes] = await Promise.all([
+          fetch('/data/startups.json'),
+          fetch('/data/stats.json')
+        ]);
+
+        if (!startupsRes.ok || !statsRes.ok) {
+          throw new Error('Failed to fetch data from both API and static files');
+        }
+
+        startupsData = await startupsRes.json();
+        statsData = await statsRes.json();
       }
-
-      const startupsData = await startupsRes.json();
-      const statsData = await statsRes.json();
 
       setStartups(startupsData);
       setStats(statsData);
