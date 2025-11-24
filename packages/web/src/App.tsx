@@ -38,9 +38,11 @@ function App() {
         }
       } catch (apiError) {
         // Fallback to static JSON files (for GitHub Pages)
+        // Use window.location to construct the correct base path
+        const basePath = document.querySelector('base')?.href || window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/');
         const [startupsRes, statsRes] = await Promise.all([
-          fetch('/data/startups.json'),
-          fetch('/data/stats.json')
+          fetch(`${basePath}data/startups.json`),
+          fetch(`${basePath}data/stats.json`)
         ]);
 
         if (!startupsRes.ok || !statsRes.ok) {
